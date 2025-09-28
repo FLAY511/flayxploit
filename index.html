@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RASOMWARE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #2c3e50;
+            color: #fff;
+        }
+        #lock-screen {
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            border: 1px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            background-color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <div id="lock-screen">
+        <h1>RASOMWARE
+        BY FLAY</h1>
+        <p>Enter password to unlock</p>
+        <input type="password" id="password-input" placeholder="Password">
+        <button id="unlock-btn">UNLOCK</button>
+        <p id="error-message"></p>
+        <p id="lockout-message" style="display: none;">Anda telah mencapai batas maksimum percobaan. Silakan tunggu 10 menit sebelum mencoba lagi.</p>
+    </div>
+    <div id="content" style="display: none;">
+        <!-- Konten Anda di sini -->
+        <h1>GOBLOK BET</h1>
+        <p>LAIN KALI JANGAN PENCET LINK KALAU NGAK MAU KEK GITU LAGI YA DEK!!!.</p>
+    </div>
+    <script>
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const errorMessage = document.getElementById('error-message');
+        const lockoutMessage = document.getElementById('lockout-message');
+        const lockScreen = document.getElementById('lock-screen');
+        const content = document.getElementById('content');
+        let attempts = 0;
+        let isLockedOut = false;
+
+        unlockBtn.addEventListener('click', function() {
+            if (isLockedOut) {
+                return;
+            }
+
+            if (passwordInput.value === "222222") {
+                lockScreen.style.display = 'none';
+                content.style.display = 'block';
+                attempts = 0;
+            } else {
+                attempts++;
+                errorMessage.textContent = `Incorrect password. Anda memiliki ${3 - attempts} percobaan lagi.`;
+                passwordInput.value = '';
+
+                if (attempts >= 3) {
+                    isLockedOut = true;
+                    lockoutMessage.style.display = 'block';
+                    errorMessage.style.display = 'none';
+                    unlockBtn.disabled = true;
+
+                    setTimeout(function() {
+                        isLockedOut = false;
+                        lockoutMessage.style.display = 'none';
+                        errorMessage.style.display = 'block';
+                        unlockBtn.disabled = false;
+                        attempts = 0;
+                    }, 600000); // 10 menit
+                }
+            }
+        });
+    </script>
+</body>
+</html>
